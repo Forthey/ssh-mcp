@@ -1,0 +1,19 @@
+[servers.qa]
+host = "qa.example.test"
+username = "diagnostics"
+known_hosts = "/home/operator/.ssh/known_hosts"
+commands = ["systemctl is-active example.service"]
+download_files = ["/var/log/example/incident.log"]
+download_dirs = ["/srv/example/artifacts"]
+
+[servers.qa.password]
+source = "file"
+path = "/home/operator/.config/ssh-mcp/qa.password"
+
+[servers.qa.operations.service_logs]
+description = "Последние строки журнала разрешённого сервиса"
+script = 'journalctl --no-pager -u "$1" -n "$2"'
+parameters = [
+  { name = "service", type = "enum", values = ["example.service"] },
+  { name = "lines", type = "integer", min = 1, max = 200 },
+]
