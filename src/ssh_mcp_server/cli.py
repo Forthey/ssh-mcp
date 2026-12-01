@@ -1,4 +1,5 @@
 import argparse
+import asyncio
 from pathlib import Path
 
 
@@ -12,4 +13,6 @@ def main() -> None:
     if not config_path.is_absolute():
         parser.error("--config must be an absolute path")
 
-    parser.exit(status=1, message="ssh-mcp-server: MCP server is not implemented yet\n")
+    from .server import serve
+
+    asyncio.run(serve(config_path))

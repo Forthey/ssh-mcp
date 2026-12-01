@@ -1,0 +1,6 @@
+[Unit]
+Description=SSH MCP diagnostic fixture
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c "echo ssh-mcp-demo-intentional-failure >&2 && exit 1"
